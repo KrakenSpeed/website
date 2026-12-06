@@ -447,10 +447,17 @@
   .footer-bottom { border-top: 1px solid var(--line); padding: 15px 0 20px; font-size: 12.5px; color: var(--mute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
   @media (max-width: 720px) { .footer-main { flex-direction: column; align-items: flex-start; } }
   /* ---- floating messenger ---- */
-  .msgr-fab { position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 110%, #FF5280 0%, #A033FF 45%, #0099FF 90%); box-shadow: 0 10px 28px -8px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
+  .msgr-fab { position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); border: 2px solid rgba(255,255,255,.85); box-shadow: 0 10px 28px -8px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
   .msgr-fab:hover { transform: scale(1.08); box-shadow: 0 14px 32px -8px rgba(0,0,0,.5); }
   .msgr-fab svg { width: 30px; height: 30px; color: #fff; }
   @media (max-width: 640px) { .msgr-fab { width: 52px; height: 52px; right: 16px; } .msgr-fab svg { width: 27px; height: 27px; } }
+  /* ---- message window ---- */
+  .msg-modal { border: 0; border-radius: 14px; padding: 30px 28px 26px; width: min(540px, 94vw); max-height: 92vh; overflow-y: auto; background: var(--white); color: var(--text); box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+  .msg-modal::backdrop { background: rgba(14,31,39,.78); }
+  .msg-modal h3 { font-size: 30px; margin-bottom: 6px; padding-right: 44px; }
+  .msg-modal > p { font-size: var(--fs-card); color: var(--text-2); margin-bottom: 16px; }
+  .msg-modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--paper); color: var(--text); font-size: 26px; line-height: 1; cursor: pointer; }
+  .msg-modal-close:hover { background: rgba(30,111,122,.16); }
   body { background: var(--panel); }
   /* ---- sub pages ---- */
   .nav a[aria-current="page"], .footer-nav a[aria-current="page"] { color: var(--teal); }
@@ -484,6 +491,14 @@
   .drill-stage .drill-embed.solo { width: min(320px, 70vw); }
   @media (min-width: 901px) { .split.hero .drill-stage { justify-content: center; padding-left: var(--gutter); } }
   .contact-times .card { text-align: left; }
+  .split figure.photo.crop { align-self: stretch; min-height: 360px; }
+  .split figure.photo.crop img { position: absolute; height: 100%; }
+  .sel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 56px; align-items: center; margin-bottom: clamp(32px, 4vw, 52px); }
+  .sel-grid .section-head { margin-bottom: 0; }
+  .sel-photo { position: relative; border-radius: var(--radius); overflow: hidden; }
+  .sel-photo img { width: 100%; height: auto; }
+  .sel-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 12px; background: linear-gradient(0deg, rgba(14,31,39,.75), transparent); color: rgba(255,255,255,.94); font-size: var(--fs-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  @media (max-width: 860px) { .sel-grid { grid-template-columns: 1fr; } .sel-photo { max-width: 420px; } }
 </style>
 </head>
 <body>
@@ -510,7 +525,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-fill btn-sm" href="https://m.me/KrakenSpeedRunning" target="_blank" rel="noopener">Try a free session</a>
+      <a class="btn btn-fill btn-sm" href="contact.html" data-msg-open>Try a free session</a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -532,8 +547,8 @@
           <p>She founded Kraken Speed Running, coaches every session, and still races for Australia.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-fill" href="https://m.me/KrakenSpeedRunning" target="_blank" rel="noopener">Try a free session</a>
-          <a class="btn btn-line" href="https://m.me/KrakenSpeedRunning" target="_blank" rel="noopener">Message Leigh</a>
+          <a class="btn btn-fill" href="contact.html" data-msg-open>Try a free session</a>
+          <a class="btn btn-line" href="contact.html" data-msg-open>Message Leigh</a>
         </div>
       </div>
     </div>
@@ -556,6 +571,7 @@
   <!-- SELECTION: the 2026 qualifying season -->
   <section class="section white" id="selection">
     <div class="wrap">
+      <div class="sel-grid">
       <div class="section-head">
         <p class="kicker">New for 2027</p>
         <h2 class="h2">Selected to Represent Australia. Again.</h2>
@@ -564,6 +580,11 @@
           <p>Leigh has secured her selection to represent Australia in the <strong>Sprint Duathlon at the 2027 World Triathlon Multisport Championships in Edmonton, Canada</strong>.</p>
           <p>She earned it across three qualifying races this season.</p>
         </div>
+      </div>
+      <figure class="sel-photo">
+        <img src="assets/gallery-capital-duathlon.jpg" alt="A Kraken athlete running through the finish arch at the Capital Duathlon in Canberra" width="1546" height="1600" loading="lazy">
+        <figcaption>Capital Duathlon finish line, Canberra</figcaption>
+      </figure>
       </div>
       <div class="cards cards-3">
         <article class="card">
@@ -639,27 +660,31 @@
   </section>
 
   <!-- HOW LEIGH COACHES -->
-  <section class="section dark" id="coaching">
-    <div class="wrap">
-      <div class="section-head">
+  <section class="split" id="coaching">
+    <div class="panel">
+      <div class="panel-inner wide">
         <h2 class="h2">How Leigh Coaches.</h2>
         <p class="tag">The same attention she gives her own racing goes into yours.</p>
-      </div>
-      <div class="cards cards-3">
-        <article class="card">
-          <h3>She Meets You at Your Level</h3>
-          <p>Sessions are not built around everyone running the same pace. Leigh adjusts the work to where you are now, whether you are brand new or chasing a PB.</p>
-        </article>
-        <article class="card">
-          <h3>She Coaches How You Move</h3>
-          <p>Drills are part of the real work at Kraken. Leigh pays attention to coordination, posture and rhythm so you run more efficiently and hold your form when you are tired.</p>
-        </article>
-        <article class="card">
-          <h3>She Looks After You</h3>
-          <p>Message Leigh before your first session and she will tell you where to meet, what to expect and be there to welcome you when you arrive.</p>
-        </article>
+        <div class="mini-stack">
+          <article class="mini">
+            <h3>She Meets You at Your Level</h3>
+            <p>Sessions are not built around everyone running the same pace. Leigh adjusts the work to where you are now, whether you are brand new or chasing a PB.</p>
+          </article>
+          <article class="mini">
+            <h3>She Coaches How You Move</h3>
+            <p>Drills are part of the real work at Kraken. Leigh pays attention to coordination, posture and rhythm so you run more efficiently and hold your form when you are tired.</p>
+          </article>
+          <article class="mini">
+            <h3>She Looks After You</h3>
+            <p>Message Leigh before your first session and she will tell you where to meet, what to expect and be there to welcome you when you arrive.</p>
+          </article>
+        </div>
       </div>
     </div>
+    <figure class="photo">
+      <img src="assets/gallery-drills.jpg" alt="Kraken runners doing high knee drills together on the training field" width="1130" height="924" loading="lazy">
+      <figcaption>Drills before the session</figcaption>
+    </figure>
   </section>
 
   <!-- CTA -->
@@ -670,7 +695,7 @@
       <h2 class="h2">Come and Run With Leigh.</h2>
       <p>Your first group session is free. Message Leigh, come along and see how it feels.</p>
       <div class="actions">
-        <a class="btn btn-fill" href="https://m.me/KrakenSpeedRunning" target="_blank" rel="noopener">Message Leigh about my free session</a>
+        <a class="btn btn-fill" href="contact.html" data-msg-open>Message Leigh about my free session</a>
         <a class="btn btn-line" href="contact.html">Send a message</a>
       </div>
     </div>
@@ -705,6 +730,35 @@
   </div>
 </footer>
 
+<dialog class="msg-modal" id="msgModal" aria-labelledby="msgModalTitle">
+  <button class="msg-modal-close" type="button" aria-label="Close" data-msg-close>&times;</button>
+  <h3 id="msgModalTitle">Message Leigh</h3>
+  <p>Tell her a little about your running and she'll get back to you with the details for your first session.</p>
+  <form class="form" data-contact novalidate>
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="form-row">
+      <div class="field">
+        <label for="mm-name">Name</label>
+        <input id="mm-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="mm-email">Email</label>
+        <input id="mm-email" name="email" type="email" autocomplete="email" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="mm-phone">Phone (optional)</label>
+      <input id="mm-phone" name="phone" type="tel" autocomplete="tel">
+    </div>
+    <div class="field">
+      <label for="mm-msg">Your message</label>
+      <textarea id="mm-msg" name="message" required placeholder="I'm brand new to running. / I'm getting back into it. / I run 5 km and want to get faster."></textarea>
+    </div>
+    <button class="btn btn-fill" type="submit">Send message</button>
+    <p class="form-note" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
 <script>
   var toggle = document.getElementById('navToggle');
   var nav = document.getElementById('nav');
@@ -734,12 +788,11 @@
   }
 
   var CONTACT_ENDPOINT = "https://contact.krakenspeedrunning.com.au";
-  var cForm = document.getElementById('contactForm');
-  if (cForm) {
+  document.querySelectorAll('form[data-contact]').forEach(function (cForm) {
     cForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = document.getElementById('contactSend');
-      var status = document.getElementById('contactStatus');
+      var btn = cForm.querySelector('button[type=submit]');
+      var status = cForm.querySelector('.form-note');
       var data = {
         name: cForm.querySelector('[name=name]').value,
         email: cForm.querySelector('[name=email]').value,
@@ -773,10 +826,25 @@
           status.textContent = 'Something went wrong. Please try again, or email hello@krakenspeedrunning.com.au.';
         });
     });
+  });
+
+  var msgModal = document.getElementById('msgModal');
+  if (msgModal && msgModal.showModal) {
+    document.addEventListener('click', function (e) {
+      var opener = e.target.closest('[data-msg-open]');
+      if (opener) {
+        e.preventDefault();
+        msgModal.showModal();
+        var first = msgModal.querySelector('[name=name]');
+        if (first) first.focus();
+        return;
+      }
+      if (e.target.closest('[data-msg-close]') || e.target === msgModal) msgModal.close();
+    });
   }
 </script>
-<a class="msgr-fab" href="https://m.me/KrakenSpeedRunning" target="_blank" rel="noopener" aria-label="Chat with Kraken Speed Running on Messenger">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>
+<a class="msgr-fab" href="contact.html" data-msg-open aria-label="Message Leigh">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>
 </a>
 </body>
 </html>
