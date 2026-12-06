@@ -482,6 +482,13 @@
   .gal-item span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 12px; background: linear-gradient(0deg, rgba(14,31,39,.75), transparent); color: rgba(255,255,255,.94); font-size: var(--fs-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .gal-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
   .gal-foot p { font-weight: 700; color: var(--text); }
+  .dark .gal-foot p, .band-bg .gal-foot p { color: var(--white); }
+  .plans.plans-lead { grid-template-columns: repeat(3, 1fr); }
+  .plans-intro { display: grid; gap: 12px; align-content: center; padding-right: 24px; }
+  .plans-lead .plan { min-height: 248px; }
+  .dark .plan { color: var(--text); }
+  @media (max-width: 1100px) { .plans.plans-lead { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; } .plans-intro { grid-column: 1 / -1; padding: 0 0 12px; } }
+  @media (max-width: 640px) { .plans.plans-lead { grid-template-columns: 1fr; } .plans-lead .plan { min-height: 0; } }
   .lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
   .lightbox::backdrop { background: rgba(14,31,39,.92); }
   .lightbox img { max-width: 94vw; max-height: 84vh; width: auto; height: auto; border-radius: var(--radius); margin: 0 auto; }
@@ -543,7 +550,7 @@
     </div>
   </section>
 
-  <section class="section light" id="photos">
+  <section class="section dark" id="photos">
     <div class="wrap">
       <div class="gal" id="gal">
         <a class="gal-item" href="assets/team-hero.jpg"><img src="assets/team-hero.jpg" alt="The Kraken Speed Running team wearing their finisher medals at the ASICS Gold Coast Marathon" width="2048" height="1679" loading="lazy"><span>Gold Coast Marathon</span></a>
