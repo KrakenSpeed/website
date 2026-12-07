@@ -741,6 +741,12 @@
 </footer>
 
 <script>
+  // phones and tablets: open Messenger straight from the page (a new tab left an empty window on top of the site)
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[href^="https://m.me/"]').forEach(function (a) { a.removeAttribute('target'); });
+    });
+  }
   var toggle = document.getElementById('navToggle');
   var nav = document.getElementById('nav');
   toggle.addEventListener('click', function () {
