@@ -141,6 +141,9 @@
     .split .photo { order: -1; min-height: 0; width: 100%; aspect-ratio: 4 / 3; }
     .split .panel { padding: 48px var(--gutter) 56px; }
   }
+  /* four photo panel: 2 x 2 tiles, each 4:3, so no single photo is stretched across half the page */
+  .split figure.photo.quad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; aspect-ratio: auto; min-height: 0; align-self: center; background: var(--ink); }
+  .split figure.photo.quad img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 
   /* ---- hero ---- */
   .hero .panel { background: var(--ink); }
@@ -684,9 +687,12 @@
         </div>
       </div>
     </div>
-    <figure class="photo crop">
-      <img src="assets/coaching-drill.jpg" alt="A Kraken runner working through a high knee drill over small hurdles" class="pos-drill" width="941" height="1600" loading="lazy">
-      <figcaption>Technique work, one drill at a time</figcaption>
+    <figure class="photo quad">
+      <img src="assets/coaching-drill.jpg" alt="A Kraken runner working through a high knee drill over small hurdles" width="941" height="1600" style="object-position: 50% 28%" loading="lazy">
+      <img src="assets/gallery-speed-work.jpg" alt="A Kraken runner mid stride during a speed session" width="959" height="1600" style="object-position: 50% 47%" loading="lazy">
+      <img src="assets/gallery-race-morning.jpg" alt="Two Kraken runners wearing race bibs before the start of an event" width="1202" height="1600" style="object-position: 50% 38%" loading="lazy">
+      <img src="assets/gallery-finish-line.jpg" alt="A Kraken runner in a team singlet flexing with his finisher medal in front of the finish arch" width="1079" height="1439" style="object-position: 50% 49%" loading="lazy">
+      <figcaption>From drills to race day</figcaption>
     </figure>
   </section>
 

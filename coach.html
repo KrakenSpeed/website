@@ -141,6 +141,9 @@
     .split .photo { order: -1; min-height: 0; width: 100%; aspect-ratio: 4 / 3; }
     .split .panel { padding: 48px var(--gutter) 56px; }
   }
+  /* four photo panel: 2 x 2 tiles, each 4:3, so no single photo is stretched across half the page */
+  .split figure.photo.quad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; aspect-ratio: auto; min-height: 0; align-self: center; background: var(--ink); }
+  .split figure.photo.quad img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 
   /* ---- hero ---- */
   .hero .panel { background: var(--ink); }
@@ -560,9 +563,12 @@
         </div>
       </div>
     </div>
-    <figure class="photo">
-      <img src="assets/leigh-australia.jpg" alt="Leigh Miller in her Australian race suit holding the Australian flag and her medal at the 2024 World Triathlon Multisport Championships" width="849" height="832" style="object-position: 50% 70%" fetchpriority="high">
-      <figcaption>Leigh, 2024 World Triathlon Multisport Championships</figcaption>
+    <figure class="photo quad">
+      <img src="assets/leigh-australia.jpg" alt="Leigh Miller in her Australian race suit holding the Australian flag and her medal at the 2024 World Triathlon Multisport Championships" width="849" height="832" style="object-position: 50% 59%" fetchpriority="high">
+      <img src="assets/leigh-racing.jpg" alt="Leigh Miller racing in a fun run on a Brisbane street, wearing a pink race top and bib" width="1080" height="1080" style="object-position: 50% 2%">
+      <img src="assets/gallery-capital-duathlon.jpg" alt="A Kraken athlete running through the finish arch at the Capital Duathlon in Canberra" width="1546" height="1600" style="object-position: 50% 7%">
+      <img src="assets/team-hero.jpg" alt="The Kraken Speed Running team wearing their finisher medals at the ASICS Gold Coast Marathon" width="2048" height="1679" style="object-position: 50% 84%">
+      <figcaption>Race days with Kraken</figcaption>
     </figure>
   </section>
 
@@ -689,9 +695,12 @@
         </div>
       </div>
     </div>
-    <figure class="photo">
-      <img src="assets/gallery-drills.jpg" alt="Kraken runners doing high knee drills together on the training field" width="1130" height="924" loading="lazy">
-      <figcaption>Drills before the session</figcaption>
+    <figure class="photo quad">
+      <img src="assets/gallery-drills.jpg" alt="Kraken runners doing high knee drills together on the training field" width="1130" height="924" style="object-position: 50% 71%" loading="lazy">
+      <img src="assets/coaching-drill.jpg" alt="A Kraken runner working through a high knee drill over small hurdles" width="941" height="1600" style="object-position: 50% 28%" loading="lazy">
+      <img src="assets/group-running.jpg" alt="A group of Kraken runners of mixed ages and paces running together across a grass field on the Gold Coast" width="1280" height="845" style="object-position: 58% 50%" loading="lazy">
+      <img src="assets/gallery-team-lineup.jpg" alt="Six Kraken runners lined up on the oval after an evening session" width="1245" height="1600" style="object-position: 50% 59%" loading="lazy">
+      <figcaption>Coached sessions, Gold Coast</figcaption>
     </figure>
   </section>
 

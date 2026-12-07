@@ -141,6 +141,9 @@
     .split .photo { order: -1; min-height: 0; width: 100%; aspect-ratio: 4 / 3; }
     .split .panel { padding: 48px var(--gutter) 56px; }
   }
+  /* four photo panel: 2 x 2 tiles, each 4:3, so no single photo is stretched across half the page */
+  .split figure.photo.quad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; aspect-ratio: auto; min-height: 0; align-self: center; background: var(--ink); }
+  .split figure.photo.quad img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 
   /* ---- hero ---- */
   .hero .panel { background: var(--ink); }
@@ -586,8 +589,11 @@
         </div>
       </div>
     </div>
-    <figure class="photo">
-      <img src="assets/group-running.jpg" alt="A group of Kraken runners of mixed ages and paces running together across a grass field on the Gold Coast" width="1280" height="845" loading="lazy">
+    <figure class="photo quad">
+      <img src="assets/gallery-speed-work.jpg" alt="A Kraken runner mid stride during a speed session" width="959" height="1600" style="object-position: 50% 47%" loading="lazy">
+      <img src="assets/gallery-drills.jpg" alt="Kraken runners doing high knee drills together on the training field" width="1130" height="924" style="object-position: 50% 71%" loading="lazy">
+      <img src="assets/group-running.jpg" alt="A group of Kraken runners of mixed ages and paces running together across a grass field on the Gold Coast" width="1280" height="845" style="object-position: 58% 50%" loading="lazy">
+      <img src="assets/group-sprint-oval.jpg" alt="Kraken runners of all ages, including a child, sprinting together across the oval at golden hour on the Gold Coast" width="1400" height="1400" style="object-position: 50% 67%" loading="lazy">
       <figcaption>Training together, Gold Coast</figcaption>
     </figure>
   </section>
@@ -622,9 +628,12 @@
         </div>
       </div>
     </div>
-    <figure class="photo">
-      <img src="assets/group-sprint-oval.jpg" alt="Kraken runners of all ages, including a child, sprinting together across the oval at golden hour on the Gold Coast" width="1400" height="1400" style="object-position: 50% 60%">
-      <figcaption>Kraken session, Gold Coast</figcaption>
+    <figure class="photo quad">
+      <img src="assets/gallery-high-fives.jpg" alt="Kraken runners sharing high fives after a session" width="900" height="1600" style="object-position: 50% 45%" loading="lazy">
+      <img src="assets/gallery-event-day.jpg" alt="Six Kraken runners posing together with a photo frame at a running event" width="1080" height="811" style="object-position: 50% 50%" loading="lazy">
+      <img src="assets/gallery-evening-session.jpg" alt="Four Kraken runners together after an evening session" width="1200" height="1600" style="object-position: 50% 49%" loading="lazy">
+      <img src="assets/gallery-ready-to-run.jpg" alt="Three Kraken runners standing ready before a session" width="1200" height="1600" style="object-position: 50% 38%" loading="lazy">
+      <figcaption>The Kraken team, Gold Coast</figcaption>
     </figure>
   </section>
 
