@@ -499,6 +499,8 @@
   @media (min-width: 901px) { .split.hero .drill-stage { justify-content: center; padding-left: var(--gutter); } }
   .contact-times .card { text-align: left; }
   .split figure.photo.crop { align-self: stretch; min-height: 360px; }
+  /* fill: photo takes the height of the text beside it and is cropped from the bottom (face stays in view) */
+  @media (min-width: 901px) { .split figure.photo.fill { align-self: stretch; min-height: 360px; } .split figure.photo.fill img { position: absolute; height: 100%; } }
   .split figure.photo.crop img { position: absolute; height: 100%; }
   .split figure.photo.crop img.pos-lineup { object-position: 50% 60%; }
   .split figure.photo.crop img.pos-drill { object-position: 50% 24%; }
