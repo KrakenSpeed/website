@@ -173,7 +173,7 @@
   .section-head .copy { margin-top: 6px; }
 
   /* ---- cards ---- */
-  .cards { display: grid; gap: 16px; }
+  .cards { display: grid; grid-auto-rows: 1fr; gap: 16px; }
   .cards-4 { grid-template-columns: repeat(4, 1fr); }
   .cards-3 { grid-template-columns: repeat(3, 1fr); }
   .card { background: var(--white); color: var(--text); border-radius: var(--radius); padding: 26px 24px 28px; display: grid; gap: 10px; align-content: start; box-shadow: 0 1px 0 rgba(27,42,49,.06), 0 12px 30px -22px rgba(27,42,49,.35); }
@@ -303,7 +303,7 @@
   /* ---- cards inside split panels ---- */
   .split .panel-inner.wide { width: min(640px, 100%); }
   .mini-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; }
-  .mini-stack { display: grid; gap: 12px; }
+  .mini-stack { display: grid; grid-auto-rows: 1fr; gap: 12px; }
   .mini { background: var(--white); color: var(--text); border-radius: var(--radius); padding: 18px 18px 20px; display: grid; gap: 6px; align-content: start; box-shadow: 0 10px 26px -20px rgba(14,31,39,.6); }
   .mini h3 { font-size: var(--fs-h3); line-height: 1.05; }
   .mini p { font-size: var(--fs-card); line-height: 1.5; color: var(--text-2); }
@@ -336,7 +336,7 @@
   .rec { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--white); border-radius: var(--radius); border: 1px solid var(--line); }
   .rec b { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1; color: var(--teal); }
   .rec span { font-size: var(--fs-card); font-weight: 600; color: var(--text-2); max-width: 18ch; line-height: 1.3; }
-  .rcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rcards { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 16px; }
   .rcard { background: var(--white); border-radius: var(--radius); padding: 26px 24px; display: grid; grid-template-rows: auto 1fr auto; gap: 14px; box-shadow: 0 1px 0 rgba(27,42,49,.06), 0 12px 30px -22px rgba(27,42,49,.35); }
   .rcard .stars svg { width: 18px; height: 18px; }
   .rcard blockquote { margin: 0; font-size: var(--fs-card); line-height: 1.6; color: var(--text); }
@@ -487,7 +487,7 @@
   .plans-intro { display: grid; gap: 12px; align-content: center; padding-right: 24px; }
   .plans-lead .plan { min-height: 248px; }
   .dark .plan { color: var(--text); }
-  @media (max-width: 1100px) { .plans.plans-lead { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; } .plans-intro { grid-column: 1 / -1; padding: 0 0 12px; } }
+  @media (max-width: 1100px) { .plans.plans-lead { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; grid-auto-rows: 1fr; } .plans-intro { grid-column: 1 / -1; padding: 0 0 12px; } }
   @media (max-width: 640px) { .plans.plans-lead { grid-template-columns: 1fr; } .plans-lead .plan { min-height: 0; } }
   .lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
   .lightbox::backdrop { background: rgba(14,31,39,.92); }
@@ -499,6 +499,17 @@
   @media (min-width: 901px) { .split.hero .drill-stage { justify-content: center; padding-left: var(--gutter); } }
   .contact-times .card { text-align: left; }
   .split figure.photo.crop { align-self: stretch; min-height: 360px; }
+  /* pricing page, phones only: price cards the same height as the session cards below them */
+  @media (max-width: 640px) {
+    .m-match .cards-4 { grid-template-columns: 1fr; }
+    .m-compact .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 6px; align-content: start; padding: 26px 24px 28px; min-height: 196px; }
+    .m-compact .plan h3 { grid-column: 1; grid-row: 1; }
+    .m-compact .plan .price { grid-column: 2; grid-row: 1; font-size: 34px; line-height: 1; text-align: right; }
+    .m-compact .plan .price small { display: block; font-size: 11px; }
+    .m-compact .plan p { grid-column: 1 / -1; }
+    .m-match .card { min-height: 196px; }
+  }
+  @media (max-width: 359px) { .m-compact .plan, .m-match .card { min-height: 222px; } }
   /* fill: photo takes the height of the text beside it and is cropped from the bottom (face stays in view) */
   @media (min-width: 901px) { .split figure.photo.fill { align-self: stretch; min-height: 360px; } .split figure.photo.fill img { position: absolute; height: 100%; } }
   .split figure.photo.crop img { position: absolute; height: 100%; }
