@@ -105,6 +105,8 @@
   .header-cta { display: flex; align-items: center; gap: 12px; }
   .nav-toggle { display: none; background: none; border: 0; color: var(--ink); padding: 8px; cursor: pointer; }
   .nav-toggle svg { width: 26px; height: 26px; }
+  .brand-name span, .site-header .btn { white-space: nowrap; }
+  @media (min-width: 1001px) and (max-width: 1180px) { .site-header .wrap { gap: 14px; } .nav { gap: 15px; } .nav a { font-size: 14px; } }
   @media (max-width: 1000px) {
     .nav { display: none; }
     .nav.open { display: flex; position: absolute; left: 0; right: 0; top: 74px; flex-direction: column; align-items: stretch; gap: 0; background: var(--white); border-bottom: 1px solid var(--line); padding: 6px 0 12px; }
@@ -127,8 +129,8 @@
     .split .panel { padding-left: calc((100vw - var(--max)) / 2); padding-right: 48px; }
     .split.flip .panel { padding-left: 48px; padding-right: calc((100vw - var(--max)) / 2); justify-content: flex-end; }
   }
-  /* laptop widths: columns are too narrow to cover-crop landscape photos, so show the whole photo */
-  @media (min-width: 901px) and (max-width: 1750px) {
+  /* two column widths: show the whole photo, never cover-crop it (cropping cut people off at the edges) */
+  @media (min-width: 901px) {
     .split { background: var(--panel); }
     .split.hero { background: var(--ink); }
     .split figure.photo { align-self: center; min-height: 0; }
@@ -243,7 +245,7 @@
   /* ---- CTA band ---- */
   .cta { position: relative; color: var(--white); background: var(--ink); overflow: hidden; isolation: isolate; }
   .cta-media { position: absolute; inset: 0; z-index: -2; }
-  .cta-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; opacity: .55; }
+  .cta-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; opacity: .55; }
   .cta-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14,31,39,.92) 0%, rgba(14,31,39,.72) 55%, rgba(14,31,39,.45) 100%); }
   .cta .wrap { padding: clamp(72px, 10vw, 128px) 0; display: grid; gap: 16px; }
   .cta .h2 { max-width: 14ch; }
@@ -412,6 +414,7 @@
     .fr-left, .fr-right { writing-mode: horizontal-tb; transform: none; align-self: center; padding: 12px 34px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); }
     .drill-frame video, .drill-frame .drill-embed { justify-self: center; order: -1; }
   }
+  @media (max-width: 400px) { .fr, .fr-left, .fr-right { padding-left: 20px; padding-right: 20px; } .fr b, .fr span { font-size: 14px; } }
   .band-bg { background: var(--band); color: var(--white); }
   .band-bg .tag { color: rgba(255,255,255,.92); }
   .band-bg .plan { color: var(--text); }
@@ -431,6 +434,7 @@
   .band-bg .plans { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 1100px) { .band-bg .plans { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 640px) { .band-bg .plans { grid-template-columns: 1fr; } }
+  @media (min-width: 641px) and (max-width: 1100px) { .band-bg .plans > .plan:last-child:nth-child(3) { grid-column: 1 / -1; } }
   .rcard blockquote p + p { margin-top: 10px; }
   /* ---- footer ---- */
   .footer { background: var(--white); color: var(--text); border-top: 1px solid var(--line); }
